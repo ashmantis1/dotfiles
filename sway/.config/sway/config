@@ -14,8 +14,8 @@ set $mod Mod4
 ####################
 # Display layout:  #
 ####################
-output DP-1 pos 2560 927 res 2560x1440@165Hz
-output DP-2 pos 0 927 res 2560x1440@100Hz
+output DP-2 pos 2560 927 res 2560x1440@165Hz
+output DP-1 pos 0 927 res 2560x1440@100Hz
 output DP-3 pos 5120 391 transform 90 res 2560x1440@100Hz
 #####################
 # workspace layout: #
@@ -277,10 +277,10 @@ set $ws8 8
 set $ws9 9
 set $ws10 10
 
-workspace $ws1 output "DP-2"
-workspace $ws2 output "DP-1"
+workspace $ws1 output "DP-1"
+workspace $ws2 output "DP-2"
 workspace $ws3 output "DP-3"
-workspace $ws4 output "DP-2"
+workspace $ws4 output "DP-1"
 workspace $ws5 output "DP-3"
 workspace $ws7  output "DP-3"
 
@@ -334,6 +334,7 @@ exec --no-startup-id ~/.screenlayout/monitor.sh
 #exec --no-startup-id xcompmgr -c -C -t-5 -l-5 -r4.2 -o.55 &
 #exec --no-startup-id picom -CGb
 
+exec --no-startup-id thunar --daemon
 #networkmanager-applet
 exec --no-startup-id nm-applet
 
@@ -440,3 +441,6 @@ bindsym $mod+Ctrl+Shift+Alt+L exec firefox https://au.linkedin.com/
 # Flameshot
 for_window [app_id="flameshot"] border pixel 0, floating enable, fullscreen disable, move absolute position 0 0
 focus output DP-1
+
+
+bindsym $mod+F9 exec ~/.config/sway/scripts/toggle-audio.sh
