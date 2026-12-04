@@ -443,4 +443,12 @@ for_window [app_id="flameshot"] border pixel 0, floating enable, fullscreen disa
 focus output DP-1
 
 
+# Audio output toggling
 bindsym $mod+F9 exec ~/.config/sway/scripts/toggle-audio.sh
+
+set $speakers "alsa_output.usb-bestechnic_EDIFIER_M60_20160406.1-00.analog-stereo"
+set $headphones "alsa_output.usb-Topping_DX3_Pro-00.HiFi__Headphones__sink"
+bindsym  $mod+F8 exec pactl set-default-sink $speakers
+bindsym  $mod+F7 exec pactl set-default-sink $headphones
+
+
